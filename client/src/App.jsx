@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
+const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+
 const categories = [
   "Books",
   "Electronics",
@@ -67,17 +69,17 @@ function App() {
   const [activeOfferRequestId, setActiveOfferRequestId] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/listings")
+    fetch(`${API_BASE}/api/listings`)
       .then((response) => response.json())
       .then(setListings)
       .catch(() => setMessage("Could not connect to the server."));
 
-    fetch("http://localhost:5000/api/requests")
+    fetch(`${API_BASE}/api/requests`)
       .then((response) => response.json())
       .then(setRentalRequests)
       .catch(() => setMessage("Could not load rental requests."));
 
-    fetch("http://localhost:5000/api/item-requests")
+    fetch(`${API_BASE}/api/item-requests`)
       .then((response) => response.json())
       .then(setItemRequests)
       .catch(() => setMessage("Could not load item requests."));
@@ -107,7 +109,7 @@ function App() {
     setMessage("");
 
     try {
-      const response = await fetch("http://localhost:5000/api/listings", {
+      const response = await fetch(`${API_BASE}/api/listings`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(listingForm),
@@ -129,7 +131,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/listings/" + item.id + "/requests",
+        `${API_BASE}/api/listings/${item.id}/requests`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -159,7 +161,7 @@ function App() {
   async function changeRentalStatus(id, status) {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/requests/" + id,
+        `${API_BASE}/api/requests/${id}`,
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
@@ -182,7 +184,7 @@ function App() {
     setMessage("");
 
     try {
-      const response = await fetch("http://localhost:5000/api/item-requests", {
+      const response = await fetch(`${API_BASE}/api/item-requests`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(itemRequestForm),
@@ -204,7 +206,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/item-requests/" + requestId + "/offers",
+        `${API_BASE}/api/item-requests/${requestId}/offers`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -230,7 +232,7 @@ function App() {
   async function changeOfferStatus(offerId, status) {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/offers/" + offerId,
+        `${API_BASE}/api/offers/${offerId}`,
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },

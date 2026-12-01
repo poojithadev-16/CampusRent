@@ -5,7 +5,10 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 
 const app = express();
-app.use(cors());
+const allowedOrigins = process.env.CLIENT_ORIGIN
+  ? process.env.CLIENT_ORIGIN.split(",").map((origin) => origin.trim()).filter(Boolean)
+  : null;
+app.use(cors(allowedOrigins ? { origin: allowedOrigins } : undefined));
 app.use(express.json());
 
 const categories = ["Books", "Electronics", "Sports Equipment", "Clothing", "Tools", "Other"];
@@ -80,6 +83,10 @@ const starterListings = [
   { title: "Engineering Mathematics Textbook", category: "Books", price: 25, location: "Main block", description: "Available for the whole semester." },
   { title: "Badminton Racket", category: "Sports Equipment", price: 30, location: "Sports centre", description: "Good condition. Strings recently replaced." },
 ];
+
+app.get("/", (req, res) => {
+  res.json({ status: "ok", message: "CampusRent API is running" });
+});
 
 app.get("/api/health", (req, res) => {
   res.json({
